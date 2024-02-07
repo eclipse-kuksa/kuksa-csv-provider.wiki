@@ -10,15 +10,7 @@ Release testing is done for components in status Beta/production/stable/mature a
 
 # Databroker (TLS; Token)
 
-```
-erik@debian3:~/kuksa.val/kuksa_databroker$ cargo run --bin databroker -- --metadata ../data/vss-core/vss_release_4.0.json --tls-cert ../kuksa_certificates/Server.pem --tls-private-key ../kuksa_certificates/Server.key --jwt-public-key ../kuksa_certificates/jwt/jwt.key.pub
-
-```
-
-
-## CSV
-
-CSV provider does not support authentication
+Not relevant as CSV provider does not support authentication
 
 # Databroker (TLS; no token)
 
@@ -47,10 +39,23 @@ INFO:root:Update current value of Vehicle.Speed to 24
 
 
 # Server (TLS, Token)
-
-handled by smoke test at https://github.com/eclipse/kuksa.val/wiki/Release-Testing
+Not relevant as CSV Provider does not support KUKSA Server (ws)
 
 # Docker
 
 This shall preferably be testes twice, first with local builds, then with official ones!
+
+```
+erik@debian4:~/migration/kuksa.val.feeders$ docker run --net=host ghcr.io/eclipse-kuksa/kuksa-csv-provider/csv-provider:main
+INFO:kuksa_client.grpc:No Root CA present, it will not be possible to use a secure connection!
+INFO:kuksa_client.grpc.aio:Establishing insecure channel
+INFO:root:Starting to apply the signals read from signals.csv.
+INFO:root:Update target value of Vehicle.Chassis.ParkingBrake.IsEngaged to false
+INFO:root:Update current value of Vehicle.Chassis.ParkingBrake.IsEngaged to true
+INFO:root:Update current value of Vehicle.Speed to 27
+INFO:root:Update current value of Vehicle.Speed to 48
+INFO:root:Update current value of Vehicle.Speed to 24
+```
+
+
 
